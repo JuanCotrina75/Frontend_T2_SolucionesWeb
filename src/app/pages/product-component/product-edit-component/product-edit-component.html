@@ -1,0 +1,88 @@
+<form class="example-container" [formGroup]="form" (ngSubmit)="persist()">
+  <!-- ID oculto -->
+  <div [hidden]="true">
+    <mat-form-field>
+      <input matInput placeholder="Product ID" formControlName="idProduct">
+    </mat-form-field>
+  </div>
+
+  <!-- Nombre -->
+  <mat-form-field appearance="outline">
+    <mat-label>Nombre del Producto</mat-label>
+        <input matInput placeholder="" formControlName="name">
+  </mat-form-field>
+
+  <!-- Descripción -->
+  <mat-form-field appearance="outline">
+    <mat-label>Descripción</mat-label>
+    <input matInput placeholder="" formControlName="description">
+  </mat-form-field>
+
+  <!-- Presentación -->
+  <mat-form-field appearance="outline">
+    <mat-label>Presentación</mat-label>
+    <input matInput placeholder="" formControlName="presentation">
+  </mat-form-field>
+
+  <!-- Precio Unitario -->
+  <mat-form-field appearance="outline">
+    <mat-label>Precio Unitario (S/)</mat-label>
+    <input matInput type="number" placeholder="" formControlName="unitPrice">
+  </mat-form-field>
+
+  <!-- Stock -->
+  <mat-form-field appearance="outline">
+    <mat-label>Stock</mat-label>
+    <input matInput type="number" placeholder="" formControlName="stock">
+  </mat-form-field>
+
+  <!-- Fecha de Vencimiento -->
+  <mat-form-field appearance="outline">
+    <mat-label>Fecha de Vencimiento</mat-label>
+    <input matInput type="date" formControlName="expired">
+  </mat-form-field>
+
+  <!-- Categoría -->
+  <mat-form-field appearance="outline">
+    <mat-label>Categoría</mat-label>
+    <mat-select formControlName="category">
+      <mat-option *ngFor="let c of categories" [value]="c.idCategory">
+        {{ c.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Familia -->
+  <mat-form-field appearance="outline">
+    <mat-label>Familia</mat-label>
+    <mat-select formControlName="family">
+      <mat-option *ngFor="let f of families" [value]="f.idFamily">
+        {{ f.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Laboratorio -->
+  <mat-form-field appearance="outline">
+    <mat-label>Laboratorio</mat-label>
+    <mat-select formControlName="laboratory">
+      <mat-option *ngFor="let l of laboratories" [value]="l.idLaboratory">
+        {{ l.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+  <!-- Botones -->
+  <div class="button-group">
+    <button mat-flat-button color="primary" type="submit">
+      <mat-icon>done</mat-icon>
+      <span>Guardar</span>
+    </button>
+
+    <button mat-flat-button color="warn" routerLink="/pages/product" type="button">
+      <mat-icon>cancel</mat-icon>
+      <span>Cancelar</span>
+    </button>
+  </div>
+</form>
